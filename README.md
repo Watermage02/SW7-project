@@ -5,8 +5,13 @@ This project was developed during our 1st year of our masters programm in Softwa
 Collaborators :
 
 Ioannis Mastrogiannis
+
 Sona-Liza Kotcharian
+
 Soz Aram Hawezy
+
 Marie-Léonora Wangmo Théorêt-Olsen
+
 Andreas Sebastian Hinge
+
 David Reyero Rodriguez
