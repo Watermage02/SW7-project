@@ -14,8 +14,8 @@ INSERT INTO users_classrooms( user_id, classroom_id, temperature_threshold, co2_
 VALUES
 	(1,1, 30, 40, 55),
 	(1,2, 27, 20, 30),
-	(2,1, 40, 80, 70),
-	(4,1, 40, 80, 70);
+	(2,1, 40, 80, 70);
+--	(4,1, 40, 80, 70);
 	
 select *
 from users_classrooms;

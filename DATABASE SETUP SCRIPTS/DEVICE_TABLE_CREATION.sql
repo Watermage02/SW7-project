@@ -1,6 +1,6 @@
 CREATE TABLE devices(
-	id SERIAL ,
-	serial_number INT PRIMARY KEY NOT NULL
+	id SERIAL PRIMARY KEY,
+	serial_number INT NOT NULL
 );
 
 -- Insert Dummy Data / 
