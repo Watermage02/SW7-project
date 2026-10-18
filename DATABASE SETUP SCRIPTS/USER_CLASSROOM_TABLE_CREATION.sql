@@ -1,9 +1,9 @@
 CREATE TABLE users_classrooms(
 	user_id INT NOT NULL REFERENCES users(id),
 	classroom_id INT NOT NULL REFERENCES classroom(id),
-	temperature_threshold INT,
 	co2_threshold INT,
-	humidity_threshold INT,
+	temperature_threshold DECIMAL,
+	humidity_threshold DECIMAL,
 	PRIMARY KEY (user_id,classroom_id)
 );
 

@@ -3,9 +3,9 @@ CREATE TABLE forecasts(
 	user_id INT NOT NULL,
 	classroom_id INT NOT NULL,
 	request_tstamp TIMESTAMP NOT NULL,
-	temperature INT NOT NULL,
 	co2 INT NOT NULL,
-	humidity INT NOT NULL,
+	temperature DECIMAL NOT NULL,	
+	humidity DECIMAL NOT NULL,
 	FOREIGN KEY (user_id,classroom_id) REFERENCES users_classrooms(user_id,classroom_id)
 );
 

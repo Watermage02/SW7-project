@@ -4,8 +4,8 @@ CREATE TABLE measurement(
 	classroom_id INT NOT NULL,
 	time TIMESTAMPTZ NOT NULL,
 	co2 INT NOT NULL,
-	temperature INT NOT NULL,
-	humidity INT NOT NULL,
+	temperature DECIMAL NOT NULL,
+	humidity DECIMAL NOT NULL,
 	PRIMARY KEY (device_id, classroom_id, time),
 	FOREIGN KEY (device_id) REFERENCES devices(id),
 	FOREIGN KEY (classroom_id) REFERENCES classroom(id)
