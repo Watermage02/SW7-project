@@ -1,8 +1,13 @@
 import Header from './Header'
+import Charts from './Charts'
 
 function App() {
   return(
-    <Header></Header>
+    <div>
+          <Header></Header>
+          <Charts></Charts>
+    </div>
+
   )
 }
 
