@@ -1,7 +1,9 @@
+import "./App.css"
+
 function Header(){
 
     return( //In returns you can write html code
-        <header>
+        <header className='header'>
             <h1>P7 Air quality measurements</h1>
             <nav>
                 <ul>

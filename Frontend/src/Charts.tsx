@@ -1,5 +1,8 @@
 import AreaChart from "./components/AreaChart";
+import MultiLineChart from "./components/MultiLineChart";
+
 import { useEffect, useState } from "react";
+import "./App.css"
 
 export default function Charts() {
     const [sensorData, setSensorData] = useState([]);
@@ -13,20 +16,19 @@ export default function Charts() {
         getData();
     }, []);
 
-    console.log(sensorData);
-    console.log("keys : ", Object.keys(sensorData));  
-    console.log("Is array? : ", Array.isArray(sensorData));
-
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center px-4 md:pc-8 xl:px-10 py-44">
+        <main className='dashboardContainer'>
             <GridItem title="CO2">
-                <AreaChart data={sensorData} dataKey="co2"></AreaChart>
+                <AreaChart data={sensorData} dataKey="co2"></AreaChart> 
             </GridItem>
             <GridItem title="Humidity">
-                <AreaChart data={sensorData} dataKey={"humidity"}></AreaChart>
+                <AreaChart data={sensorData} dataKey="humidity"></AreaChart>
             </GridItem>
             <GridItem title="Temperature">
-                <AreaChart data={sensorData} dataKey={"temperature"}></AreaChart>
+                <AreaChart data={sensorData} dataKey="temperature"></AreaChart>
+            </GridItem>
+            <GridItem title="OverAll">
+                <MultiLineChart data={sensorData}></MultiLineChart>
             </GridItem>
         </main>
     )
@@ -34,8 +36,8 @@ export default function Charts() {
 
 function GridItem({ title, children }) {
     return (
-        <div className="flex flex-col items-center justiy-center p-4 h-[400px]">
-            <h3 className="text-2xl font-semibold text-white mb-4">{title}</h3>
+        <div className='gridItem'>
+            <h3>{title}</h3>
             {children}
         </div>
     );
