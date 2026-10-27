@@ -1,0 +1,23 @@
+[
+    {
+        "id" : 1,
+        "time" : "11:00",
+        "co2" : 1233,
+        "humidity" : 23,
+        "temperature" : 10
+    },
+    {
+        "id" : 2,
+        "time" : "11:30",
+        "co2" : 1100,
+        "humidity" : 20,
+        "temperature" : 15
+    },
+    {
+        "id" : 3,
+        "time" : "12:00",
+        "co2" : 1400,
+        "humidity" : 30,
+        "temperature" : 20
+    }
+]
