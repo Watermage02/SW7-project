@@ -1,6 +1,6 @@
 'use client';
 
-import { LineChart, Line, XAxis, YAxis } from "recharts";
+import { LineChart, Line, XAxis, YAxis, Tooltip  } from "recharts";
 
 
 export default function MultiLineChart({data}){
@@ -10,6 +10,7 @@ export default function MultiLineChart({data}){
             <Line dataKey={"co2"}></Line>
             <Line dataKey={"humidity"}></Line>
             <Line dataKey={"temperature"}></Line>
+            <Tooltip></Tooltip>
             <XAxis dataKey="time"></XAxis>
             <YAxis></YAxis>
         </LineChart>
