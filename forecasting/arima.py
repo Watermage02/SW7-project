@@ -30,11 +30,11 @@ def fit_arima(series, order, with_intercept=True):  #Fit the saved model order a
         raise ValueError("Training readings must be finite numbers")  
 
     model = ARIMA( 
-        order=order, # (p, d, q)
+        order=order, #(p, d, q)
         with_intercept=with_intercept,  #include or exclude a constant
         maxiter=200,  #Allow up to 200 fitting iterations.
     )  
-    model.fit(series.to_numpy()) 
+    model.fit(series.to_numpy()) #this trains on the historical readings. then on line
     return model  #eturns the fitted model
 
 

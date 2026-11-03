@@ -18,3 +18,8 @@ run this file
 python model_order_decider.py
 
 Nothing is overwritten automatically.!! u have to write it yourself in the model_order.py file.
+
+## evaluation.py
+run evaluation.py 
+this uses the saved model orders then fits on the first 80% of readings and reports
+MAE for forecasts of the last 20% of the test data. Used mae since its simple and easy to interpret. if co2 = 10 then we say that it is about 10 ppm off on average
