@@ -1,0 +1,2 @@
+This folder contains the core logic of the application. This means resuable components, hooks, services and APIs/endpoints. 
+

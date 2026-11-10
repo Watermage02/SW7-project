@@ -1,0 +1,2 @@
+This folder contains static assets that do not change and can be accessed directly by the user. 
+This means images, fonts, style files and so on. 

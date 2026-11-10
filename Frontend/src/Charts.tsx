@@ -1,5 +1,7 @@
 import AreaChart from "./components/AreaChart";
 import MultiLineChart from "./components/MultiLineChart";
+import ForecastDashboard from "./components/ForecastDisplay";
+
 
 import { useEffect, useState } from "react";
 import "./App.css"
@@ -30,6 +32,8 @@ export default function Charts() {
             <GridItem title="OverAll">
                 <MultiLineChart data={sensorData}></MultiLineChart>
             </GridItem>
+            <ForecastDashboard>
+            </ForecastDashboard>
         </main>
     )
 }
