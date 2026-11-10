@@ -1,26 +1,8 @@
 from numbers import Integral 
-import numpy as np  
 import pandas as pd
+from forecasting import FORECAST_COLUMNS, prepare_series
+import numpy as np  
 from pmdarima.arima import ARIMA  #library for arma/arima model
-
-
-def prepare_series(measurements, column):  #coloumn here is fx co2 or temperature or humidity
-    df = pd.DataFrame(measurements)  
-    if df.empty:  
-        raise ValueError("No measurements were provided") 
-
-    if not {"Computer_Time", column}.issubset(df.columns):  
-        raise ValueError(f"Measurements must contain Computer_Time and {column}")  
-
-    #cleaning data
-    df["Computer_Time"] = pd.to_datetime(df["Computer_Time"])  #Convert the csv time strings into dates.
-    df = df.sort_values("Computer_Time")  #Put the oldest readings first and the newest last, just to be sure since they provided csv already are
-
-    last_gap = df.loc[df["Computer_Time"].diff() > pd.Timedelta(seconds=10), "Computer_Time"].max()  #Find the reading after the latest long gap
-    if pd.notna(last_gap):  #Keep all readings if there is no long gap.
-        df = df[df["Computer_Time"] >= last_gap]  #Use only readings after that gap.
-
-    return df.set_index("Computer_Time")[column]  #Return the original sensor values with time as the index.
 
 
 def fit_arima(series, order, with_intercept=True):  #Fit the saved model order and intercept choice to the readings.
@@ -52,3 +34,31 @@ def minutes_to_steps(minutes):  #im assuming the users requests a forecasts in m
     if isinstance(minutes, bool) or not isinstance(minutes, Integral) or minutes <= 0:  
         raise ValueError("Forecast minutes must be a positive integer")  
     return int(minutes) * 12  #Assume twelve readings per minute, matching the csv usual interval, 5 seconds
+
+
+def forecast_measurements(measurements, model_orders, minutes):  #return one forecast containing all three sensor values.
+    steps = minutes_to_steps(minutes)  
+    series = {  #Stores a prepared time series for each column and is necessary because normal ARIMA works on one variable at a time
+        column: prepare_series(measurements, column)  
+        for column in FORECAST_COLUMNS
+    } 
+    latest_timestamp = series["Co2_ppm"].index[-1]  #Use the latest CO2 reading time as the starting time.
+    if any(values.index[-1] != latest_timestamp for values in series.values()):  
+        raise ValueError("Sensor histories must end at the same timestamp.")  
+
+    target_timestamp = latest_timestamp + pd.Timedelta(minutes=minutes)  #ading the requested duration to the latest reading time.
+    result = {"Computer_Time": target_timestamp.isoformat()}  #Start the result with the forecast time as text.
+
+    for column in FORECAST_COLUMNS:  #forecasts each sensor separately.
+        settings = model_orders.get(column)
+        if settings is None:  
+            raise ValueError(f"No ARIMA order has been selected for {column}.")  
+
+        predictions = forecast_arima(  
+            series[column],  
+            settings["order"], 
+            steps,  #ccalculate enough steps to reach the requested time
+            with_intercept=settings["with_intercept"], 
+        )  
+        result[column] = float(predictions[-1])  #here we only keep the the last prediction of the list at its requested final time.
+    return result 

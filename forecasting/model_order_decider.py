@@ -1,8 +1,7 @@
 from pathlib import Path  
 from pprint import pformat
 from pmdarima.arima import auto_arima 
-from arima import prepare_series
-from forecasting import FORECAST_COLUMNS
+from forecasting import FORECAST_COLUMNS, prepare_series
 from test_csv_forecasting import CSV_FILE, load_csv
 
 
@@ -19,12 +18,12 @@ def decide_order(series):
         max_d=0, #with max_d=0 it will only search for ARMA models
         seasonal=False,  
         with_intercept="auto",  
-        information_criterion="aicc", #Rank the searched models using corrected AIC, so it chooses the model with lowest score.
+        information_criterion="aicc", #Rank the searched models using corrected AICc, so it chooses the model with lowest score.
         stepwise=True,  #Searchs nearby model orders step by step.
         trace=True,  #Prints the model scores and fitting times.
         suppress_warnings=True, 
         error_action="warn", 
-        maxiter=200,  #Allow up to 200 fitting iterations
+        maxiter=200,  #Allow up to 200 fitting iterations. pmdarima default is 50. it can stop earlier if it converges before that.
     )  
     aicc = float(model.aicc())  #Reads the selected model''s corrected aic score
     return { 
