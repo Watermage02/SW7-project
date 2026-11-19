@@ -1,0 +1,140 @@
+# used as souce of Get method: https://dzone.com/articles/build-simple-api-with-python-flask-and-sql
+# used as source for postmeasurements method: https://medium.com/@atacanymc/building-a-file-upload-api-with-flask-931c6b1a81b3
+
+import os
+from flask import jsonify, request, Blueprint, current_app
+import pandas as pd
+from werkzeug.utils import secure_filename
+from psycopg2.extras import execute_values
+from pathlib import Path
+from app.db import get_db_connection
+from flask_jwt_extended import jwt_required, get_jwt_identity
+
+measurements_bp = Blueprint("measurements", __name__)
+
+UPLOAD_FOLDER = Path(__file__).resolve().parents[2] / "uploads"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+ALLOWED_EXTENSIONS = {'csv'}
+
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@measurements_bp.route("/measurements/by_class", methods=["GET"])
+def get_measurements():
+    conn = get_db_connection()
+    getCursor = conn.cursor() 
+    classroomname = request.args.get("classroomname")
+    if not classroomname:
+        return jsonify({
+            "error": "Please provide a classroom name"
+        }), 400
+    getCursor.execute(
+                """
+                SELECT id,device_id,classroom_id,time,co2,temperature,humidity FROM measurement m 
+                join classroom c on m.classroom_id = c.id
+                where c.classroom_name = %s
+                """,
+                (classroomname,))
+    rows = getCursor.fetchall()
+    conn.close()
+    measurements = []
+    for row in rows:
+        measurements.append({"id": row[0], "device_id": row[1], "classroom_id": row[2], "time": row[3], "co2": row[4], "temperature": row[5],"humidity": row[6]})
+    return jsonify(measurements)
+
+@measurements_bp.route("/measurements/by_date", methods=["GET"])
+def get_measurements_by_date():
+    date = request.args.get("date")
+    if not date:
+        return jsonify({
+            "error": "Please provide a date, e.g. ?date=2026-10-19"
+        }), 400
+    
+    conn = get_db_connection()
+    getCursor = conn.cursor() 
+    getCursor.execute(
+                """
+                SELECT id,device_id,classroom_id,time,co2,temperature,humidity
+                FROM measurement
+                WHERE time >= %s::date
+                  AND time < (%s::date + INTERVAL '1 day')
+                ORDER BY time
+                """,
+                (date, date)
+            )
+    rows = getCursor.fetchall()
+    conn.close()
+    measurements = []
+    for row in rows:
+        measurements.append({"id": row[0], "co2": row[1], "temp": row[2], "humidity": row[3], "time": row[4], "roomid": row[5]})
+    return jsonify(measurements)
+
+@measurements_bp.route("/measurements", methods=["POST"])
+def create_measurement():
+    upload_folder = current_app.config["UPLOAD_FOLDER"]
+    if 'file' not in request.files:
+        return jsonify({"error": "No file part"}), 400
+
+    file = request.files['file']
+
+    if file.filename == '':
+        return jsonify({"error": "No selected file"}), 400
+
+    if file and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        file_path = os.path.join(upload_folder, filename)
+        file.save(file_path)
+
+    conn = get_db_connection()
+    data = pd.read_csv(file_path)
+
+    columns = ["device_id","classroom_id","time","co2","temperature","humidity"]
+    records = list(data[columns].itertuples(index=False, name=None))
+
+    try:
+        with conn.cursor() as measurementCursor:
+            measurementCursor.execute(
+                """
+                SELECT id
+                FROM classroom
+                WHERE classroom_name = %s
+                """,(str(records[0][1]),)# Assume that each csv file is only from one classroom
+            )
+            classroomid = measurementCursor.fetchone()
+            if classroomid is not None:
+                classroomid = classroomid[0]
+            else:
+                return jsonify({
+                    "message": "classroom does not excits in the database",
+                }), 400
+            
+            # adding the classroom ide from the previous query to each measuments
+            records_classroomid = [
+                (record[0], classroomid, *record[2:])
+                for record in records
+            ]
+            execute_values(
+                measurementCursor,
+                """
+                INSERT INTO measurement (device_id,classroom_id,time,co2,temperature,humidity)
+                VALUES %s
+                ON CONFLICT DO NOTHING 
+                """,
+                records_classroomid
+            )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return jsonify({
+        "message": "records uploaded successfully",
+        "filename": filename
+    }), 201
+
+
+
+
+        
