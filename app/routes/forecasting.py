@@ -1,31 +1,17 @@
 from flask import Blueprint, jsonify, request
-
 from app.db import get_db_connection
+from app.forecasting.test_csv_forecasting import call_forcast
 
 forecasting_bp = Blueprint("forecasting", __name__)
 
 @forecasting_bp.route("/forecasting", methods=["GET"])
 def get_forecast():
-    conn = get_db_connection()
-    getCursor = conn.cursor() 
     classroomname = request.args.get("classroomname")
-    if not classroomname:
-        return jsonify({
-            "error": "Please provide a classroom name"
-        }), 400
-    getCursor.execute(
-                """
-                SELECT f.id,f.user_id,f.classroom_id,f.request_tstamp,f.co2,f.temperature,f.humidity FROM forecasts f 
-                join classroom c on f.classroom_id = c.id
-                where c.classroom_name = %s
-                """,
-                (classroomname,))
-    rows = getCursor.fetchall()
-    conn.close()
-    measurements = []
-    for row in rows:
-        measurements.append({"id": row[0], "user_id": row[1], "classroom_id": row[2], "request_tstamp": row[3], "co2": row[4], "temperature": row[5],"humidity": row[6]})
-    return jsonify(measurements)
+    requestedForecastingTime = request.args.get("requestedForecastingTime", type=int)
+    forecast = call_forcast(classroomname,requestedForecastingTime)
+    return jsonify({"message": "Forecast request received","forecast": forecast}), 200
+
+
 
 @forecasting_bp.route("/forecasting", methods=["POST"])
 def create_forecast():
