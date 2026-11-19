@@ -1,0 +1,50 @@
+# used as source for the code: https://apxml.com/courses/time-series-analysis-forecasting/chapter-2-decomposition-stationarity/statistical-stationarity-tests
+# Import the adfuller function
+from statsmodels.tsa.stattools import adfuller
+import pandas as pd
+
+# get the data from the csv file and get the Humidity_percent, Co2_ppm, and Temperature_C columns as pandas Series 
+Humidity_percent = pd.read_csv('sensor_data_1.csv', usecols=['Humidity_percent']).squeeze('columns')
+Humidity = pd.Series(Humidity_percent)
+
+Co2_ppm = pd.read_csv('sensor_data_1.csv', usecols=['Co2_ppm']).squeeze('columns')
+Co2 = pd.Series(Co2_ppm) 
+
+Temperature_C = pd.read_csv('sensor_data_1.csv', usecols=['Temperature_C']).squeeze('columns')
+Temperature = pd.Series(Temperature_C) 
+
+
+# function for ADF test results
+def perform_adf_test(series, series_name=""):
+    print(f"--- ADF Test Results for {series_name} ---")
+    # Perform the ADF test
+    result = adfuller(series.dropna()) # dropna() handles potential NaNs from differencing
+
+    # Extract and print results
+    print(f'ADF Statistic: {result[0]:.4f}')
+    print(f'p-value: {result[1]:.4f}')
+    print('Critical Values:')
+    for key, value in result[4].items():
+        print(f'\t{key}: {value:.4f}')
+
+    # Interpret the p-value
+    if result[1] <= 0.05:
+        print("\nData is likely stationary.")
+    else:
+        print("\nData is likely non-stationary.")
+    print("-"*(30 + len(series_name))) # Separator
+
+# Test Humidity data
+perform_adf_test(Humidity, "Humidity Percent")
+
+print("\n") # Add space between outputs
+
+# Test CO2 data
+perform_adf_test(Co2, "CO2 PPM")
+
+print("\n") # Add space between outputs
+
+# Test Temperature data
+perform_adf_test(Temperature, "Temperature")
+
+
