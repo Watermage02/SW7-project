@@ -193,11 +193,39 @@ paths:
       summary: add single measurement
       parameters:
         - in: body
-          name: measurement
-          description: measurement object that needs to be added
+          name: mesurement
           required: true
           schema:
-            $ref: '#/definitions/measurement'
+            type: object
+            required:
+              - device_id
+              - classroom_id
+              - time
+              - co2
+              - temperature
+              - humidity
+            properties:
+              device_id:
+                type: string
+                example: 1
+              classroom_id:
+                type: string
+                example: classroom_1
+              time:
+                type: string
+                example: "2026-10-15 08:55:17"
+              co2:
+                type: number
+                format: Integer
+                example: 400
+              temperature:
+                type: number
+                format: float
+                example: 22.3
+              humidity:
+                type: number
+                format: float
+                example: 45.2
       responses:
         '201':
           description: ClassRoom created successfully

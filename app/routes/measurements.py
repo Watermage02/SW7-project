@@ -165,13 +165,11 @@ def create_measurement():
                 return jsonify({
                     "message": "classroom does not excits in the database",
                 }), 400
-            
-            execute_values(
-                measurementCursor,
+
+            measurementCursor.execute(
                 """
                 INSERT INTO measurement (device_id,classroom_id,time,co2,temperature,humidity)
-                VALUES %s,%s,%s,%s,%s,%s
-                ON CONFLICT DO NOTHING 
+                VALUES (%s,%s,%s,%s,%s,%s)
                 """,
                 (device_id,classroomid,time,co2,temperature,humidity)
             )
