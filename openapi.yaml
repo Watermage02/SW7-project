@@ -44,7 +44,8 @@ definitions:
       temp: { type: number, format: float }
       humidity: { type: number, format: float }
       time: { type: string, format: date-time }
-      roomid: { type: integer }
+      classroom_id: { type: integer }
+      device_id: { type: string }
 
   Forecast:
     type: object
@@ -168,7 +169,7 @@ paths:
                 temperature_threshold: 20
                 temperature_threshold: 40
                 temperature_threshold: 30
-  /measurements:
+  /measurements/csv:
     post:
       summary: add measurements from a csv file
       parameters:
@@ -187,6 +188,27 @@ paths:
               example:
                 id: 4
                 name: ClassRoom 4
+  /measurements:
+    post:
+      summary: add single measurement
+      parameters:
+        - in: body
+          name: measurement
+          description: measurement object that needs to be added
+          required: true
+          schema:
+            $ref: '#/definitions/measurement'
+      responses:
+        '201':
+          description: ClassRoom created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/definitions/ClassRoom'
+              example:
+                id: 4
+                name: ClassRoom 4
+
   /measurements/by_class:  
     get:
       summary: gets all the measurements by classroom
@@ -212,7 +234,7 @@ paths:
                 temp: 22.3
                 humidity: 45.2
                 time: "2023-06-01T10:00:00Z"
-                roomid: 3
+                classroom_id: 3
         '404':
           description: Measurements not found
 

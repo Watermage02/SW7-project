@@ -70,8 +70,8 @@ def get_measurements_by_date():
         measurements.append({"id": row[0], "co2": row[1], "temp": row[2], "humidity": row[3], "time": row[4], "roomid": row[5]})
     return jsonify(measurements)
 
-@measurements_bp.route("/measurements", methods=["POST"])
-def create_measurement():
+@measurements_bp.route("/measurements/csv", methods=["POST"])
+def create_measurementfromcsv():
     upload_folder = current_app.config["UPLOAD_FOLDER"]
     if 'file' not in request.files:
         return jsonify({"error": "No file part"}), 400
@@ -133,6 +133,59 @@ def create_measurement():
         "message": "records uploaded successfully",
         "filename": filename
     }), 201
+
+@measurements_bp.route("/measurements", methods=["POST"])
+def create_measurement():
+    conn = get_db_connection()
+    data = request.get_json(silent=True) # 'silent=True' means flask returns None if JSON is invalid, instead of raising a parsing error.
+
+    if not data:
+        return jsonify({"error": "No Data, you must provide a measurement data"}), 400
+
+    device_id = data.get("device_id")
+    classroom_id = data.get("classroom_id")
+    time = data.get("time")
+    co2 = data.get("co2")
+    temperature = data.get("temperature")
+    humidity = data.get("humidity")
+
+    try:
+        with conn.cursor() as measurementCursor:
+            measurementCursor.execute(
+                """
+                SELECT id
+                FROM classroom
+                WHERE classroom_name = %s
+                """,(classroom_id,)# Assume that each csv file is only from one classroom
+            )
+            classroomid = measurementCursor.fetchone()
+            if classroomid is not None:
+                classroomid = classroomid[0]
+            else:
+                return jsonify({
+                    "message": "classroom does not excits in the database",
+                }), 400
+            
+            execute_values(
+                measurementCursor,
+                """
+                INSERT INTO measurement (device_id,classroom_id,time,co2,temperature,humidity)
+                VALUES %s,%s,%s,%s,%s,%s
+                ON CONFLICT DO NOTHING 
+                """,
+                (device_id,classroomid,time,co2,temperature,humidity)
+            )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+    return jsonify({
+        "message": "records uploaded successfully",
+    }), 201
+
+
 
 
 
