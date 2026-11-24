@@ -16,7 +16,7 @@ def fit_arima(series, order, with_intercept=True):  #Fit the saved model order a
         with_intercept=with_intercept,  #include or exclude a constant
         maxiter=200,  #Allow up to 200 fitting iterations.
     )  
-    model.fit(series.to_numpy()) #this trains on the historical readings. then on line
+    model.fit(series.to_numpy()) #this trains on the historical readings. 
     return model  #eturns the fitted model
 
 
@@ -62,3 +62,4 @@ def forecast_measurements(measurements, model_orders, minutes):  #return one for
         )  
         result[column] = float(predictions[-1])  #here we only keep the the last prediction of the list at its requested final time.
     return result 
+

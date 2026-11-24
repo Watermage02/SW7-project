@@ -1,7 +1,7 @@
 import pandas as pd 
 
 
-FORECAST_COLUMNS = ("Co2_ppm", "Temperature_C", "Humidity_percent")  #the three sensor columns to forecast.
+FORECAST_COLUMNS = ("Co2_ppm", "Temperature_C", "Humidity_percent")  #its role is to give the rest of the code one shared list of column names
 
 
 def prepare_series(measurements, column):  #coloumn here is fx co2 or temperature or humidity
