@@ -3,6 +3,7 @@
 from statsmodels.tsa.stattools import adfuller
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 
 # get the data from the csv file and get the Humidity_percent, Co2_ppm, and Temperature_C columns as pandas Series 
 Humidity_percent = pd.read_csv('sensor_data_Classroom_1_1.csv', usecols=['Humidity_percent']).squeeze('columns')
@@ -46,7 +47,7 @@ def perform_adf_test(series, series_name=""):
     print("-"*(30 + len(series_name))) # Separator
 
 
-alpha = 0.3
+alpha = 0.2 #this is the smoothing constant used for exponential smoothing! between 0 and 1, where a higher value gives more weight to recent observations
 
 smoothed_co2 = pd.Series(exponential_smoothing(Co2.to_numpy(), alpha))
 smoothed_temperature = pd.Series(exponential_smoothing(Temperature.to_numpy(), alpha))
@@ -71,3 +72,16 @@ print("\n") # Add space between outputs
 #perform_adf_test(Temperature, "Temperature")
 # test Smoothed Temperature data
 perform_adf_test(smoothed_temperature, "Smoothed Temperature")
+
+
+# Plot of the original and smoothed readings, one variable at a time
+plt.figure(figsize=(12, 5))
+
+plt.plot(Co2, label="Original CO₂", linewidth=1)
+plt.plot(smoothed_co2, label="Smoothed CO₂", linewidth=1)
+
+plt.title("Original and smoothed CO₂ readings")
+plt.xlabel("Reading number")
+plt.ylabel("CO₂ (ppm)")
+plt.legend()
+plt.show()
