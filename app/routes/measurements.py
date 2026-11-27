@@ -71,7 +71,9 @@ def get_measurements_by_date():
     return jsonify(measurements)
 
 @measurements_bp.route("/measurements/csv", methods=["POST"])
+@jwt_required()
 def create_measurementfromcsv():
+    get_jwt_identity()
     upload_folder = current_app.config["UPLOAD_FOLDER"]
     if 'file' not in request.files:
         return jsonify({"error": "No file part"}), 400
@@ -135,7 +137,9 @@ def create_measurementfromcsv():
     }), 201
 
 @measurements_bp.route("/measurements", methods=["POST"])
+@jwt_required()
 def create_measurement():
+    get_jwt_identity()
     conn = get_db_connection()
     data = request.get_json(silent=True) # 'silent=True' means flask returns None if JSON is invalid, instead of raising a parsing error.
 

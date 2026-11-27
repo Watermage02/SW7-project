@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 from flask import jsonify
+from flask_jwt_extended import get_jwt_identity, jwt_required
 from app.db import get_db_connection
 
 users_bp = Blueprint("users", __name__)
@@ -21,9 +22,10 @@ def get_users():
         users.append({"id": row[0], "name": row[1]})
     return jsonify(users)
 
-
 @users_bp.route("/users", methods=["POST"])
+@jwt_required()
 def create_user():
+   get_jwt_identity()
    conn = get_db_connection()
    postCursor = conn.cursor() 
    data = request.get_json()
@@ -43,7 +45,9 @@ def create_user():
    return jsonify({"message": "User added", "user": new_user}), 201
 
 @users_bp.route("/users/threshold", methods=["POST"])
+@jwt_required()
 def create_userthreshold():
+   get_jwt_identity()
    conn = get_db_connection()
    postCursor = conn.cursor() 
    data = request.get_json()

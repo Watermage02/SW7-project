@@ -53,14 +53,17 @@ definitions:
       co2: { type: number, format: float }
       temperature: { type: number, format: float }
       humidity: { type: number, format: float }
+      userid: { type: string }
+      classroomid: { type: string }
+      requesttstamp: { type: string, format: date-time }
       
 paths:
   /classRooms:
     get:
+      tags:
+       - Classrooms
       summary: gets all the class rooms
       description: bla bla .....
-      security:
-        - BearerAuth: []
       responses:
         '200':
           description: ClassRoom retrieved successfully
@@ -77,8 +80,12 @@ paths:
           description: Class room not found
   
     post:
+      tags:
+       - Classrooms
       summary: creates a new class room
       discription: creates a new class room with the given name and capacity
+      security:
+        - BearerAuth: []
       parameters:
         - in: body
           name: classRoom
@@ -98,6 +105,8 @@ paths:
                 name: ClassRoom 4
   /users:
     get:
+      tags:
+       - Users
       summary: get user by username
       description: bla bla .....
       parameters:
@@ -106,8 +115,6 @@ paths:
           required: true
           type: string
           description: username to filter users by 
-      security:
-        - BearerAuth: []
       responses:
         '200':
           description: Users retrieved successfully
@@ -125,8 +132,12 @@ paths:
           description: User not found
   
     post:
+      tags:
+       - Users
       summary: creates a new user
       description: creates a new user with the given username
+      security:
+        - BearerAuth: []
       parameters:
         - in: body
           name: user
@@ -146,8 +157,12 @@ paths:
                 username: Username
   /users/threshold:
     post:
+      tags:
+       - Users
       summary: creates a new userClassroom
       description: creates a new userClassroom with the given userid and threshold type and value
+      security:
+        - BearerAuth: []
       parameters:
         - in: body
           name: userClassroom
@@ -171,7 +186,11 @@ paths:
                 temperature_threshold: 30
   /measurements/csv:
     post:
+      tags:
+       - Measurements
       summary: add measurements from a csv file
+      security:
+        - BearerAuth: []
       parameters:
         - in: formData
           name: file
@@ -190,7 +209,11 @@ paths:
                 name: ClassRoom 4
   /measurements:
     post:
+      tags:
+       - Measurements
       summary: add single measurement
+      security:
+        - BearerAuth: []
       parameters:
         - in: body
           name: mesurement
@@ -239,6 +262,8 @@ paths:
 
   /measurements/by_class:  
     get:
+      tags:
+       - Measurements
       summary: gets all the measurements by classroom
       description: bla bla .....
       parameters:
@@ -269,6 +294,8 @@ paths:
 
   /measurements/by_date:
     get:
+      tags:
+       - Measurements
       summary: gets measurements for a specific date
       description: bla bla .....
       parameters:
@@ -299,7 +326,9 @@ paths:
 
   /forecasting:  
     get:
-      summary: gets all the forecasting measurements by classroom
+      tags:
+       - Forecasting
+      summary: gets the forcasting measurements for a specific classroom and time
       description: bla bla .....
       parameters:
         - name: classroomname
@@ -329,7 +358,11 @@ paths:
           description: Measurements not found
 
     post:
+      tags:
+       - Forecasting
       summary: creates a new forecasting 
+      security:
+        - BearerAuth: []
       description: creates a new forecasting with the given userid and classroomid and timestamp
       parameters:
         - in: body
