@@ -31,7 +31,7 @@ def get_measurements():
         }), 400
     getCursor.execute(
                 """
-                SELECT id,device_id,classroom_id,time,co2,temperature,humidity FROM measurement m 
+                SELECT m.id,m.device_id,m.classroom_id,m.time,m.co2,m.temperature,m.humidity FROM measurement m 
                 join classroom c on m.classroom_id = c.id
                 where c.classroom_name = %s
                 """,
@@ -55,11 +55,11 @@ def get_measurements_by_date():
     getCursor = conn.cursor() 
     getCursor.execute(
                 """
-                SELECT id,device_id,classroom_id,time,co2,temperature,humidity
-                FROM measurement
-                WHERE time >= %s::date
-                  AND time < (%s::date + INTERVAL '1 day')
-                ORDER BY time
+                SELECT m.id,m.device_id,m.classroom_id,m.time,m.co2,m.temperature,m.humidity
+                FROM measurement m
+                WHERE m.time >= %s::date
+                  AND m.time < (%s::date + INTERVAL '1 day')
+                ORDER BY m.time
                 """,
                 (date, date)
             )
