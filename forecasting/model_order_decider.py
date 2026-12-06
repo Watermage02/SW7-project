@@ -15,7 +15,7 @@ def decide_order(series):
         start_q=0,  
         max_p=8, 
         max_q=8,  
-        max_d=0, #with max_d=0 it will only search for ARMA models
+        max_d=0.1, #with max_d=0 it will only search for ARMA models
         seasonal=False,  
         with_intercept="auto",  
         information_criterion="aicc", #Rank the searched models using corrected AICc, so it chooses the model with lowest score.

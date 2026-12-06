@@ -5,6 +5,7 @@ import numpy as np
 from pmdarima.arima import ARIMA  #library for arma/arima model
 
 
+
 def fit_arima(series, order, with_intercept=True):  #Fit the saved model order and intercept choice to the readings.
     if len(series) < 30:  #Require at least 30 readings before fitting since 30 is like 2.5 minutes of data with 5 second intervals
         raise ValueError("At least 30 training readings are required") 
@@ -53,7 +54,7 @@ def forecast_measurements(measurements, model_orders, minutes):  #return one for
         settings = model_orders.get(column)
         if settings is None:  
             raise ValueError(f"No ARIMA order has been selected for {column}.")  
-
+        
         predictions = forecast_arima(  
             series[column],  
             settings["order"], 
@@ -62,4 +63,3 @@ def forecast_measurements(measurements, model_orders, minutes):  #return one for
         )  
         result[column] = float(predictions[-1])  #here we only keep the the last prediction of the list at its requested final time.
     return result 
-

@@ -6,7 +6,7 @@ from linear_regression import forecast_linear_regression  # Import the alternati
 from model_orders import MODEL_ORDERS 
 
 
-MODEL = "linear_regression"  # Choose "arima" or "linear_regression".
+MODEL = "arima"  # Choose "arima" or "linear_regression".
 CSV_FILE = "sensor_data_Classroom_1_1.csv" #"sensor_data_Group_Room_1_2.csv" OR "sensor_data_Classroom_1_1.csv" 
 FORECAST_MINUTES = 30  #Forecast this many minutes after the latest reading. 30 minutes is an example
 

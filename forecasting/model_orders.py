@@ -6,3 +6,4 @@ MODEL_ORDERS = {  #store one model configuration for each sensor column
     "Temperature_C": {"order": (2, 0, 2), "with_intercept": True}, 
     "Humidity_percent": {"order": (2, 0, 2), "with_intercept": True}, 
 }  
+ALPHA = 0.2

@@ -45,9 +45,10 @@ def perform_adf_test(series, series_name=""):
     else:
         print("\nData is likely non-stationary.")
     print("-"*(30 + len(series_name))) # Separator
+    return result[1]
 
 
-alpha = 0.2 #this is the smoothing constant used for exponential smoothing! between 0 and 1, where a higher value gives more weight to recent observations
+alpha = 0.1 #this is the smoothing constant used for exponential smoothing! between 0 and 1, where a higher value gives more weight to recent observations
 
 smoothed_co2 = pd.Series(exponential_smoothing(Co2.to_numpy(), alpha))
 smoothed_temperature = pd.Series(exponential_smoothing(Temperature.to_numpy(), alpha))
@@ -58,30 +59,39 @@ smoothed_humidity = pd.Series(exponential_smoothing(Humidity.to_numpy(), alpha))
 # Test Humidity data
 #perform_adf_test(Humidity, "Humidity Percent")
 # test Smoothed Humidity data
-perform_adf_test(smoothed_humidity, "Smoothed Humidity Percent")
+smoothed_humidity_p_value = perform_adf_test(smoothed_humidity, "Smoothed Humidity Percent")
 
 print("\n") # Add space between outputs
 
 # Test CO2 data
 #perform_adf_test(Co2, "CO2 PPM")
 # test Smoothed CO2 data
-perform_adf_test(smoothed_co2, "Smoothed CO2 PPM")
+smoothed_co2_p_value = perform_adf_test(smoothed_co2, "Smoothed CO2 PPM")
 print("\n") # Add space between outputs
 
 # Test Temperature data
 #perform_adf_test(Temperature, "Temperature")
 # test Smoothed Temperature data
-perform_adf_test(smoothed_temperature, "Smoothed Temperature")
+smoothed_temperature_p_value = perform_adf_test(smoothed_temperature, "Smoothed Temperature")
 
 
-# Plot of the original and smoothed readings, one variable at a time
-plt.figure(figsize=(12, 5))
+# Plot of the original and smoothed readings
+variables = [
+    (Co2, smoothed_co2, smoothed_co2_p_value, "CO₂", "CO₂ (ppm)"),
+    (Temperature, smoothed_temperature, smoothed_temperature_p_value, "Temperature", "Temperature (°C)"),
+    (Humidity, smoothed_humidity, smoothed_humidity_p_value, "Humidity", "Humidity (%)"),
+]
 
-plt.plot(Co2, label="Original CO₂", linewidth=1)
-plt.plot(smoothed_co2, label="Smoothed CO₂", linewidth=1)
+fig, axes = plt.subplots(3, 1, figsize=(12, 10), sharex=True)
 
-plt.title("Original and smoothed CO₂ readings")
-plt.xlabel("Reading number")
-plt.ylabel("CO₂ (ppm)")
-plt.legend()
+for ax, (original, smoothed, p_value, name, ylabel) in zip(axes, variables):
+    ax.plot(original, label=f"Original {name}", linewidth=1)
+    ax.plot(smoothed, label=f"Smoothed {name}", linewidth=1)
+    ax.set_title(f"Original and smoothed {name} readings")
+    ax.set_title(f"The p-value is {p_value:.4f}")
+    ax.set_ylabel(ylabel)
+    ax.legend()
+
+axes[-1].set_xlabel("Reading number")
+plt.tight_layout()
 plt.show()
