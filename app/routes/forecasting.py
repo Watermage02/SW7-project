@@ -2,15 +2,20 @@ from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from app.db import get_db_connection
 from app.forecasting.test_csv_forecasting import call_forcast
+from app.auth_helper import is_ad, is_backend
 
 forecasting_bp = Blueprint("forecasting", __name__)
 
 @forecasting_bp.route("/forecasting", methods=["GET"])
+@jwt_required()
 def get_forecast():
-    classroomname = request.args.get("classroomname")
-    requestedForecastingTime = request.args.get("requestedForecastingTime", type=int)
-    forecast = call_forcast(classroomname,requestedForecastingTime)
-    return jsonify({"message": "Forecast request received","forecast": forecast}), 200
+   get_jwt_identity()
+   if not is_backend():
+      return jsonify({"msg": "Forbidden: Backend required"}), 403
+   classroomname = request.args.get("classroomname")
+   requestedForecastingTime = request.args.get("requestedForecastingTime", type=int)
+   forecast = call_forcast(classroomname,requestedForecastingTime)
+   return jsonify({"message": "Forecast request received","forecast": forecast}), 200
 
 
 
@@ -18,6 +23,8 @@ def get_forecast():
 @jwt_required()
 def create_forecast():
    get_jwt_identity()
+   if not is_backend():
+      return jsonify({"msg": "Forbidden: Backend required"}), 403
    conn = get_db_connection()
    postCursor = conn.cursor() 
    data = request.get_json()

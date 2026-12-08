@@ -45,7 +45,7 @@ def get_token():
     ):
         return jsonify({"error": "Invalid credentials"}), 401
 
-    token = create_access_token(identity=str(client[0]))
+    token = create_access_token(identity=str(client[0]),additional_claims={"service_client": client_id.strip()})
 
     return jsonify({
         "access_token": token,

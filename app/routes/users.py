@@ -2,11 +2,16 @@ from flask import Blueprint, jsonify, request
 from flask import jsonify
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from app.db import get_db_connection
+from app.auth_helper import is_ad, is_backend
 
 users_bp = Blueprint("users", __name__)
 
 @users_bp.route("/users", methods=["GET"])
+@jwt_required()
 def get_users():
+    get_jwt_identity()
+    if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
     conn = get_db_connection()
     username = request.args.get("username")
     if not username:
@@ -26,6 +31,8 @@ def get_users():
 @jwt_required()
 def create_user():
    get_jwt_identity()
+   if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
    conn = get_db_connection()
    postCursor = conn.cursor() 
    data = request.get_json()
@@ -33,7 +40,6 @@ def create_user():
    password = data.get("password")
    if not name or not password:
       return jsonify({"error": "The user needs to have a name and a password"}), 400
-   
    postCursor.execute(
     "INSERT INTO users (username,password) VALUES (%s,%s)",
     (name,password)
@@ -48,6 +54,8 @@ def create_user():
 @jwt_required()
 def create_userthreshold():
    get_jwt_identity()
+   if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
    conn = get_db_connection()
    postCursor = conn.cursor() 
    data = request.get_json()

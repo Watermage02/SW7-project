@@ -9,6 +9,7 @@ from psycopg2.extras import execute_values
 from pathlib import Path
 from app.db import get_db_connection
 from flask_jwt_extended import jwt_required, get_jwt_identity
+from app.auth_helper import is_ad, is_backend
 
 measurements_bp = Blueprint("measurements", __name__)
 
@@ -21,7 +22,11 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @measurements_bp.route("/measurements/by_class", methods=["GET"])
+@jwt_required()
 def get_measurements():
+    get_jwt_identity()
+    if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
     conn = get_db_connection()
     getCursor = conn.cursor() 
     classroomname = request.args.get("classroomname")
@@ -44,7 +49,11 @@ def get_measurements():
     return jsonify(measurements)
 
 @measurements_bp.route("/measurements/by_date", methods=["GET"])
+@jwt_required()
 def get_measurements_by_date():
+    get_jwt_identity()
+    if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
     date = request.args.get("date")
     if not date:
         return jsonify({
@@ -74,6 +83,8 @@ def get_measurements_by_date():
 @jwt_required()
 def create_measurementfromcsv():
     get_jwt_identity()
+    if not is_ad():
+        return jsonify({"msg": "Forbidden: AD required"}), 403
     upload_folder = current_app.config["UPLOAD_FOLDER"]
     if 'file' not in request.files:
         return jsonify({"error": "No file part"}), 400
@@ -140,6 +151,8 @@ def create_measurementfromcsv():
 @jwt_required()
 def create_measurement():
     get_jwt_identity()
+    if not is_ad():
+        return jsonify({"msg": "Forbidden: AD required"}), 403
     conn = get_db_connection()
     data = request.get_json(silent=True) # 'silent=True' means flask returns None if JSON is invalid, instead of raising a parsing error.
 
