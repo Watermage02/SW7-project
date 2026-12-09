@@ -12,6 +12,9 @@ securityDefinitions:
     in: header
     description: Enter Bearer followed by a space and your JWT token.
 
+security:
+  - BearerAuth: []
+  
 basePath: /
 schemes:
   - http
@@ -291,6 +294,42 @@ paths:
         '404':
           description: Measurements not found
 
+  /measurements/by_class_and_date:  
+    get:
+      tags:
+       - Measurements
+      summary: gets all the measurements by classroom and date
+      description: bla bla .....
+      parameters:
+        - name: classroomname
+          in: query
+          required: true
+          type: string
+          description: Classroom to filter measurements by 
+        - name: date
+          in: query
+          required: true
+          type: string
+          format: date
+          description: Date to filter measurements by (YYYY-MM-DD)
+      responses:
+        '200':
+          description: Measurements retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                $ref: '#/definitions/Measurement'
+              example:
+                id: 1
+                co2: 400.5
+                temp: 22.3
+                humidity: 45.2
+                time: "2023-06-01T10:00:00Z"
+                classroom_id: 3
+        '404':
+          description: Measurements not found
 
   /measurements/by_date:
     get:

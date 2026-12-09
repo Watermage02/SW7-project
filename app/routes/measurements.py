@@ -48,6 +48,41 @@ def get_measurements():
         measurements.append({"id": row[0], "device_id": row[1], "classroom_id": row[2], "time": row[3], "co2": row[4], "temperature": row[5],"humidity": row[6]})
     return jsonify(measurements)
 
+@measurements_bp.route("/measurements/by_class_and_date", methods=["GET"])
+@jwt_required()
+def get_measurements_by_class_and_date():
+    get_jwt_identity()
+    if not is_backend():
+        return jsonify({"msg": "Forbidden: Backend required"}), 403
+    conn = get_db_connection()
+    getCursor = conn.cursor() 
+    classroomname = request.args.get("classroomname")
+    date = request.args.get("date")
+    if not classroomname:
+        return jsonify({
+            "error": "Please provide a classroom name"
+        }), 400
+    if not date:
+        return jsonify({
+            "error": "Please provide a date"
+        }), 400
+    getCursor.execute(
+                """
+                SELECT m.id,m.device_id,m.classroom_id,m.time,m.co2,m.temperature,m.humidity FROM measurement m 
+                join classroom c on m.classroom_id = c.id
+                where c.classroom_name = %s
+                AND m.time >= %s::date
+                AND m.time < (%s::date + INTERVAL '1 day')
+                ORDER BY m.time
+                """,
+                (classroomname, date, date))
+    rows = getCursor.fetchall()
+    conn.close()
+    measurements = []
+    for row in rows:
+        measurements.append({"id": row[0], "device_id": row[1], "classroom_id": row[2], "time": row[3], "co2": row[4], "temperature": row[5],"humidity": row[6]})
+    return jsonify(measurements)
+
 @measurements_bp.route("/measurements/by_date", methods=["GET"])
 @jwt_required()
 def get_measurements_by_date():
