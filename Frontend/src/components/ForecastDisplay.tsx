@@ -33,41 +33,48 @@ function ForecastDashboard() {
     return (
 
         <div>
-            <h1>Forecasts</h1>
+            <h1 className="forecastTitle">Forecasts</h1>
 
-            <select
-                value={room}
-                onChange={(e) => setRoom(e.target.value)}
-            >
-                <option value="classroom_1">Classroom 1</option>
-                <option value="classroom_2">Group room</option>
-            </select>
+            <div className="forecastFormContainer">
+                <select
+                    value={room}
+                    onChange={(e) => setRoom(e.target.value)}
+                >
+                    <option value="classroom_1">Classroom 1</option>
+                    <option value="classroom_2">Group room</option>
+                </select>
 
-            <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-            />
+                <input
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                />
 
-            <input
-                type="time"
-                value={time}
-                onChange={(e) => setTime(e.target.value)}
-            />
+                <input
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                />
 
-            <select
-                value={device}
-                onChange={(e) => setDevice(e.target.value)}
-            >
-                <option value="1">Device 1</option>
-                <option value="2">Device 2</option>
-            </select>
+                <select
+                    value={device}
+                    onChange={(e) => setDevice(e.target.value)}
+                >
+                    <option value="1">Device 1</option>
+                    <option value="2">Device 2</option>
+                </select>
 
-            <button onClick={handleGetForecasts}>
-                Get Forecasts
-            </button>
+            </div>
 
-            <div>
+            <div className="forecastButtonContainer">
+                <button onClick={handleGetForecasts}>
+                    Get Forecasts
+                </button>
+            </div>
+
+            <line></line>
+
+            <div className="forecastResultContainer">
                 {forecasts.map((forecast, index) => (
                     <div key={index}>
                         <p>CO2: {forecast.co2}</p>
