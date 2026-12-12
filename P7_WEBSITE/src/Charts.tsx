@@ -1,6 +1,6 @@
 import AreaChart from "./components/AreaChart";
 import MultiLineChart from "./components/MultiLineChart";
-//import { getReadings } from "../../Backend/router";
+import {getMeasurementsByDateAndClassnameFromApi}  from "./service/measurementService.ts";
 
 import { useEffect, useState } from "react";
 import "./App.css"
@@ -8,6 +8,7 @@ import "./App.css"
 export default function Charts({ room, date, device}) {
     const [sensorData, setSensorData] = useState([]);
 
+    /*
     useEffect(() => {
         async function getData() {
             const res = await fetch("/data.json");
@@ -15,18 +16,25 @@ export default function Charts({ room, date, device}) {
             setSensorData(data);
         }
         getData();
-    }, []);
-
-    /* Importing the data with the backend functions would look a little like this. Then change the "data" and "key" values in the charts below. 
-
-    const start = new Date(`${date}T00:00:00`);
-    const end = new Date(`${date}T23:59:59.999`);
-    const [readings, partial] = getReadings(room, start, end);
-    setSensorData(readings);
+    }, []); */
     
-    */
+    useEffect(() => {
+        if (!room || !date) return;
 
-    console.log(room + " " + date + " " + device)
+        let cancelled = false;
+        async function handleGetMeasurements() {
+            try {
+                const data = await getMeasurementsByDateAndClassnameFromApi(date, room);
+                if (!cancelled) setSensorData(data ?? []);
+            } catch (error) {
+                console.error("Could not load measurements:", error);
+            }
+        }
+
+        handleGetMeasurements();
+        return () => { cancelled = true; };
+    }, [room, date]);
+
 
     return (
         <main className='dashboardContainer'>

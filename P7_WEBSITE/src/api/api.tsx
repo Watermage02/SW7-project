@@ -1,4 +1,4 @@
-//import { getAccessToken } from './tokenService';
+import { getAccessToken } from './tokenService';
 
 const API_URL = "http://130.225.39.95:5000";
 
@@ -44,22 +44,20 @@ export async function login(username, password) {
     return await response.json();
 }
 
-export async function getFullDayDataByDate(room, date, device) {
-
-    const response = await fetch(`${API_URL}/measurements`, {     
-        method: "POST",
+export async function getFullDayDataByDateAndClassroom(date, room) {
+    const token = await getAccessToken();
+    const params = new URLSearchParams({ classroomname: room, date });
+    const response = await fetch(`${API_URL}/measurements/by_class_and_date?${params}`, {
+        method: "GET",
         headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            room: room,
-            date: date,
-            device: device
-        })
+            "Accept": "application/json",
+            "Authorization": `Bearer ${token}`
+        }
     });
 
     if (!response.ok) {
-        throw new Error("Could not retrieve data");
+        const detail = await response.text();
+        throw new Error(`Could not retrieve data (${response.status}): ${detail}`);
     }
 
     return await response.json();

@@ -28,17 +28,20 @@ function App() {
         });
     }
 
-    function checkIfLive(){
+    function checkIfLive(selectedDate: string){
       const currentDate = new Date();
       const localDate = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(currentDate.getDate()).padStart(2, "0")}`;
 
-      if (date == localDate) {
+      if (selectedDate === localDate) {
         return true;
       }
       return false;
     }
 
-    if(checkIfLive() == true){
+    // Display and load data only from the last values the user saved.
+    const savedSelectionIsLive = checkIfLive(savedValues.date);
+
+    if(savedSelectionIsLive){
       return (
         <div className="primary">
 
@@ -50,7 +53,7 @@ function App() {
                 device={device}
                 setDevice={setDevice}
                 saveValues={saveValues}
-                isLive={checkIfLive}
+                isLive={() => savedSelectionIsLive}
             />
               <LiveCharts>
               </LiveCharts>
@@ -68,7 +71,7 @@ function App() {
               device={device}
               setDevice={setDevice}
               saveValues={saveValues}
-              isLive={checkIfLive}
+                isLive={() => savedSelectionIsLive}
           />
             <Charts
               room={savedValues.room}

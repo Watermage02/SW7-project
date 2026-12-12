@@ -1,12 +1,7 @@
-import dotenv from 'dotenv';
-import path from 'path';
-
-dotenv.config({
-    path: path.resolve(process.cwd(), '../.env')
-});
-
-const CLIENT_ID = process.env.CLIENT_ID;
-const CLIENT_SECRET = process.env.CLIENT_SECRET;
+// Local test only: Vite embeds VITE_* values in browser code. Do not deploy
+// this setup with real credentials.
+const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
+const CLIENT_SECRET = import.meta.env.VITE_CLIENT_SECRET;
 
 const API_URL = "http://130.225.39.95:5000";
 
@@ -23,12 +18,13 @@ export async function authorize() {
         },
         body: JSON.stringify({
             client_id: CLIENT_ID,
-            secret: CLIENT_SECRET
+            client_secret: CLIENT_SECRET
         })
     });
 
     if (!response.ok) {
-        throw new Error("Authentication failed");
+        const detail = await response.text();
+        throw new Error(`Authentication failed (${response.status}): ${detail}`);
     }
 
     return await response.json();

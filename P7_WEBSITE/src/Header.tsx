@@ -50,6 +50,7 @@ function Header({
                         >
                             <option value="classroom_1">Classroom 1</option>
                             <option value="classroom_2">Group room</option>
+                            <option value="2.3.124">2.3.124</option>
                         </select>
     
                         <input
@@ -86,6 +87,7 @@ function Header({
                         >
                             <option value="classroom_1">Classroom 1</option>
                             <option value="classroom_2">Group room</option>
+                            <option value="2.3.124">2.3.124</option>
                         </select>
 
                         <input
