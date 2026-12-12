@@ -19,8 +19,6 @@ type HeaderProps = {
     setRoom: React.Dispatch<React.SetStateAction<string>>;
     date: string;
     setDate: React.Dispatch<React.SetStateAction<string>>;
-    device: string;
-    setDevice: React.Dispatch<React.SetStateAction<string>>;
     saveValues: () => void;
     isLive: () => boolean;
 };
@@ -30,8 +28,6 @@ function Header({
     setRoom,
     date,
     setDate,
-    device,
-    setDevice,
     saveValues,
     isLive
 }: HeaderProps) {
@@ -58,15 +54,6 @@ function Header({
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                         />
-    
-                        <select
-                            value={device}
-                            onChange={(e) => setDevice(e.target.value)}
-                        >
-                            <option value="1">Device 1</option>
-                            <option value="2">Device 2</option>
-                        </select>
-    
                         <button onClick={saveValues}>
                             Save values
                         </button>
@@ -95,15 +82,6 @@ function Header({
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                         />
-
-                        <select
-                            value={device}
-                            onChange={(e) => setDevice(e.target.value)}
-                        >
-                            <option value="1">Device 1</option>
-                            <option value="2">Device 2</option>
-                        </select>
-
                         <button onClick={saveValues}>
                             Save values
                         </button>

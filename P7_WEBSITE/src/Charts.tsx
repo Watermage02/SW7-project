@@ -5,7 +5,7 @@ import {getMeasurementsByDateAndClassnameFromApi}  from "./service/measurementSe
 import { useEffect, useState } from "react";
 import "./App.css"
 
-export default function Charts({ room, date, device}) {
+export default function Charts({ room, date}) {
     const [sensorData, setSensorData] = useState([]);
 
     /*

@@ -9,7 +9,6 @@ function App() {
     // Current selections
     const [room, setRoom] = useState("classroom_1");
     const [date, setDate] = useState("");
-    const [device, setDevice] = useState("1");
 
     // Saved selections
     const [savedValues, setSavedValues] = useState({
@@ -24,7 +23,6 @@ function App() {
         setSavedValues({
             room: room,
             date: date,
-            device: device
         });
     }
 
@@ -50,13 +48,13 @@ function App() {
                 setRoom={setRoom}
                 date={date}
                 setDate={setDate}
-                device={device}
-                setDevice={setDevice}
                 saveValues={saveValues}
                 isLive={() => savedSelectionIsLive}
             />
-              <LiveCharts>
-              </LiveCharts>
+              <LiveCharts               
+                room={savedValues.room}
+                date={savedValues.date}
+              />
         </div>
     );
   } else {
@@ -68,15 +66,12 @@ function App() {
               setRoom={setRoom}
               date={date}
               setDate={setDate}
-              device={device}
-              setDevice={setDevice}
               saveValues={saveValues}
                 isLive={() => savedSelectionIsLive}
           />
             <Charts
               room={savedValues.room}
               date={savedValues.date}
-              device={savedValues.device}
             />
       </div>
     );

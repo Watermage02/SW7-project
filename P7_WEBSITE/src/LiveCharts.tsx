@@ -1,22 +1,39 @@
 import AreaChart from "./components/AreaChart";
 import MultiLineChart from "./components/MultiLineChart";
 import ForecastDashboard from "./components/ForecastDisplay";
-
+import {getMeasurementsByDateAndClassnameFromApi}  from "./service/measurementService.ts";
 
 import { useEffect, useState } from "react";
 import "./App.css"
 
-export default function LivaCharts() {
+export default function LiveCharts({ room, date }) {
     const [sensorData, setSensorData] = useState([]);
 
     useEffect(() => {
-        async function getData() {
-            const res = await fetch("/data.json");
-            const data = await res.json();
-            setSensorData(data);
+        if (!room || !date) return;
+
+        let cancelled = false;
+        let refreshTimer: ReturnType<typeof setTimeout>;
+
+        async function handleGetMeasurements() {
+            try {
+                const data = await getMeasurementsByDateAndClassnameFromApi(date, room);
+                if (!cancelled) setSensorData(data ?? []);
+            } catch (error) {
+                console.error("Could not load measurements:", error);
+            } finally {
+                // Schedule the next refresh after this request completes.
+                if (!cancelled) refreshTimer = setTimeout(handleGetMeasurements, 60_000);
+            }
         }
-        getData();
-    }, []);
+
+        handleGetMeasurements();
+        return () => {
+            cancelled = true;
+            clearTimeout(refreshTimer);
+        };
+    }, [room, date]);
+
 
     return (
         <main className='dashboardContainer'>
