@@ -3,8 +3,6 @@ import { useState } from "react";
 import {getForecastsFromApi}  from "../service/forecastService.ts";
 import {isAlert}  from "../service/alertService.ts";
 
-
-
 function ForecastDashboard() { 
 
     //Device, date and room should automatically be chosen based on the current page. 

@@ -87,7 +87,22 @@ html, body, #root {
     padding: 12px;
     margin: 0;
 
+    display: flex;
+    flex-direction: column;
+
     overflow: hidden;
+}
+
+.gridItem h3 {
+    margin: 0 0 8px;
+    flex: 0 0 auto;
+}
+
+.chartFrame {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
 }
 
 .lineChart {
@@ -203,4 +218,32 @@ button:focus {
 
 button:hover {
     border-color: #606575;
+}
+
+
+.alertContainer{
+    height : 100%;
+    width: 100%;
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);}
+
+.alertPopup{
+    background-color: #262931;
+    color: white;
+    height: 50%;
+    width: 40%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10%;
+}
+
+.alertText{
+    color: red;
 }

@@ -2,7 +2,8 @@ import { useState } from "react";
 import Header from "./Header";
 import Charts from "./Charts";
 import LiveCharts from "./LiveCharts";
-
+import AlertComponent from "./components/Alerts";
+import {getThreshhold, setThreshhold}  from "./service/alertService.ts";
 
 function App() {
 
@@ -39,6 +40,8 @@ function App() {
     // Display and load data only from the last values the user saved.
     const savedSelectionIsLive = checkIfLive(savedValues.date);
 
+    setThreshhold(850, 24, 48);
+
     if(savedSelectionIsLive){
       return (
         <div className="primary">
@@ -55,6 +58,8 @@ function App() {
                 room={savedValues.room}
                 date={savedValues.date}
               />
+            <AlertComponent>
+            </AlertComponent>
         </div>
     );
   } else {
@@ -73,6 +78,9 @@ function App() {
               room={savedValues.room}
               date={savedValues.date}
             />
+
+            <AlertComponent>
+            </AlertComponent>
       </div>
     );
   } 

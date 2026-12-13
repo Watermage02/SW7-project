@@ -2,6 +2,8 @@ import AreaChart from "./components/AreaChart";
 import MultiLineChart from "./components/MultiLineChart";
 import ForecastDashboard from "./components/ForecastDisplay";
 import {getMeasurementsByDateAndClassnameFromApi}  from "./service/measurementService.ts";
+import {isAlert}  from "./service/alertService.ts";
+
 
 import { useEffect, useState } from "react";
 import "./App.css"
@@ -14,15 +16,17 @@ export default function LiveCharts({ room, date }) {
 
         let cancelled = false;
         let refreshTimer: ReturnType<typeof setTimeout>;
+        let latest;
 
         async function handleGetMeasurements() {
             try {
                 const data = await getMeasurementsByDateAndClassnameFromApi(date, room);
                 if (!cancelled) setSensorData(data ?? []);
+                latest = data?.[data.length - 1];
+                isAlert(latest);
             } catch (error) {
                 console.error("Could not load measurements:", error);
             } finally {
-                // Schedule the next refresh after this request completes.
                 if (!cancelled) refreshTimer = setTimeout(handleGetMeasurements, 60_000);
             }
         }
@@ -33,7 +37,6 @@ export default function LiveCharts({ room, date }) {
             clearTimeout(refreshTimer);
         };
     }, [room, date]);
-
 
     return (
         <main className='dashboardContainer'>
@@ -64,7 +67,7 @@ function GridItem({ title, children }) {
     return (
         <div className='gridItem'>
             <h3>{title}</h3>
-            {children}
+            <div className="chartFrame">{children}</div>
         </div>
     );
 }

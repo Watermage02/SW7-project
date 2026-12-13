@@ -8,19 +8,8 @@ import "./App.css"
 export default function Charts({ room, date}) {
     const [sensorData, setSensorData] = useState([]);
 
-    /*
-    useEffect(() => {
-        async function getData() {
-            const res = await fetch("/data.json");
-            const data = await res.json();
-            setSensorData(data);
-        }
-        getData();
-    }, []); */
-    
     useEffect(() => {
         if (!room || !date) return;
-
         let cancelled = false;
         async function handleGetMeasurements() {
             try {
@@ -60,7 +49,7 @@ function GridItem({ title, children }) {
     return (
         <div className='gridItem'>
             <h3>{title}</h3>
-            {children}
+            <div className="chartFrame">{children}</div>
         </div>
     );
 }
