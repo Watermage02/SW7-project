@@ -66,19 +66,27 @@ function ForecastDashboard() {
             {forecast && (
                 <div>
                     <div className="timeContainer">
-                        <p>Time: {forecast.Time}</p>
+                        <p>
+                            Time: {new Date(forecast.Time).toLocaleTimeString("en-GB", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                second: "2-digit",
+                                hour12: false,
+                                timeZone: "UTC",
+                            })}
+                        </p>
                     </div>
 
                     <div className="co2Container">
-                        <p>CO2: {forecast.Co2}</p>
+                        <p>CO2: {Number(forecast.Co2).toFixed(2)}</p>
                     </div>
 
                     <div className="tempContainer">
-                        <p>Temperature: {forecast.Temperature}</p>
+                        <p>Temperature: {Number(forecast.Temperature).toFixed(2)}</p>
                     </div>
 
                     <div className="humContainer">
-                        <p>Humidity: {forecast.Humidity}</p>
+                        <p>Humidity: {Number(forecast.Humidity).toFixed(2)}</p>
                     </div>
                 </div>
             )}
