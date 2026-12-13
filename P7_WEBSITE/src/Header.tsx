@@ -36,57 +36,63 @@ function Header({
         return (
             <header className="header">
                 <h1>Air Quality</h1>
-    
-                <h2>LIVE DATA</h2>
-                <nav>
-                    <div>
-                        <select
-                            value={room}
-                            onChange={(e) => setRoom(e.target.value)}
-                        >
-                            <option value="classroom_1">Classroom 1</option>
-                            <option value="classroom_2">Group room</option>
-                            <option value="2.3.124">2.3.124</option>
-                        </select>
-    
-                        <input
-                            type="date"
-                            value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                        />
-                        <button onClick={saveValues}>
-                            Save values
-                        </button>
+
+                <div className ="headerSection">
+                    <div className="liveStatus">
+                        <span className="liveCircle" aria-hidden="true" />
+                        <h2>LIVE DATA</h2>
                     </div>
-                </nav>
+                    <nav className="Navigation">
+                        <div className="SelectionContainer">
+                            <select
+                                value={room}
+                                onChange={(e) => setRoom(e.target.value)}
+                            >
+                                <option value="classroom_1">Classroom 1</option>
+                                <option value="classroom_2">Group room</option>
+                                <option value="2.3.124">2.3.124</option>
+                            </select>
+        
+                            <input
+                                type="date"
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}
+                            />
+                            <button onClick={saveValues}>
+                                Save values
+                            </button>
+                        </div>
+                    </nav>
+                </div>
             </header>
         );
     } else {
         return (
             <header className="header">
                 <h1>Air Quality</h1>
+                <div className ="headerSection"> 
+                    <nav className="Navigation">
+                        <div className="SelectionContainer">
+                            <select
+                                value={room}
+                                onChange={(e) => setRoom(e.target.value)}
+                            >
+                                <option value="classroom_1">Classroom 1</option>
+                                <option value="classroom_2">Group room</option>
+                                <option value="2.3.124">2.3.124</option>
+                            </select>
 
-                <nav>
-                    <div>
-                        <select
-                            value={room}
-                            onChange={(e) => setRoom(e.target.value)}
-                        >
-                            <option value="classroom_1">Classroom 1</option>
-                            <option value="classroom_2">Group room</option>
-                            <option value="2.3.124">2.3.124</option>
-                        </select>
-
-                        <input
-                            type="date"
-                            value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                        />
-                        <button onClick={saveValues}>
-                            Save values
-                        </button>
-                    </div>
-                </nav>
+                            <input
+                                type="date"
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}
+                            />
+                            <button onClick={saveValues}>
+                                Save values
+                            </button>
+                        </div>
+                    </nav>
+                </div>
             </header>
         );
     }
