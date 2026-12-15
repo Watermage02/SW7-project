@@ -1,12 +1,13 @@
 import AreaChart from "./components/AreaChart";
 import MultiLineChart from "./components/MultiLineChart";
 import {getMeasurementsByDateAndClassnameFromApi}  from "./service/measurementService.ts";
-
+import {isAlert}  from "./service/alertService.ts";
 import { useEffect, useState } from "react";
 import "./App.css"
 
 export default function Charts({ room, date}) {
     const [sensorData, setSensorData] = useState([]);
+    let latest;
 
     useEffect(() => {
         if (!room || !date) return;
@@ -15,6 +16,8 @@ export default function Charts({ room, date}) {
             try {
                 const data = await getMeasurementsByDateAndClassnameFromApi(date, room);
                 if (!cancelled) setSensorData(data ?? []);
+                latest = data?.[data.length - 1];
+                isAlert(latest);
             } catch (error) {
                 console.error("Could not load measurements:", error);
             }

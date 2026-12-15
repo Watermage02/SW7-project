@@ -15,6 +15,7 @@ export default function AlertComponent(){
         setDismissed(true);
     }
 
+    console.log("Alert status : " + alertStatus + " Dismissed : " + dismissed);
     if(alertStatus && !dismissed) {
         return (
             <div className="alertContainer">

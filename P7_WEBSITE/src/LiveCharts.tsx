@@ -24,6 +24,8 @@ export default function LiveCharts({ room, date }) {
                 if (!cancelled) setSensorData(data ?? []);
                 latest = data?.[data.length - 1];
                 isAlert(latest);
+                console.log("LiveCharts latest value : " + latest);
+                console.log("LiveChart alert check")
             } catch (error) {
                 console.error("Could not load measurements:", error);
             } finally {

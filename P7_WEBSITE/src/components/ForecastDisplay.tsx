@@ -37,11 +37,11 @@ function ForecastDashboard() {
                     value={room}
                     onChange={(e) => setRoom(e.target.value)}
                 >
-                    <option value="classroom_1">Classroom 1</option>
-                    <option value="classroom_2">Group room</option>
-                    <option value="2.3.124">2.3.124</option>
-
-                     
+                                <option value="2.2.120">2.2.120</option>
+                                <option value="2.3.048">2.3.048</option>
+                                <option value="2.3.124">2.3.124</option>
+                                <option value="2.1.006">2.1.006</option>
+                                <option value="2.2.56">2.2.56</option>
                 </select>
 
                 <input
