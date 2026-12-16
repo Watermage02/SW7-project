@@ -21,5 +21,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", "test/Login.test.tsx", "test/alertService.test.ts", "test/forecastService.test.ts", "test/measurementService.test.ts"]
 }

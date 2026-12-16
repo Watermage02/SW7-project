@@ -258,6 +258,48 @@ button:hover {
     border-radius: 10%;
 }
 
+.loginOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.loginPopup {
+    width: min(400px, calc(100% - 40px));
+    box-sizing: border-box;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #1E2025;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.loginPopup h1 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.loginPopup label {
+    margin: 8px 0 0;
+}
+
+.loginPopup input {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.loginPopup button {
+    align-self: center;
+    margin: 20px 0 0;
+}
+
 .alertText{
     color: red;
 }

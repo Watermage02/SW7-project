@@ -23,4 +23,18 @@ How to run application :
     - To start server : npm run dev
     - To close server  : kill terminal or q + enter
 
+How to run frontend unit tests : 
+- Test files are located in test folder.
+- Uses Vitest and React testing library
+- Go to P7_Website directory
+- write "npm test" in terminal. 
 
+How to run backend unit test : 
+- Test files are located in test folder
+- Uses ...
+- 
+
+
+
+Authorization : 
+Authorization to the API happens in the .env file, which is not visible in the termius interface but is there when you acess the source of the website folder through terminal. 

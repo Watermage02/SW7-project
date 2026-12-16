@@ -3,6 +3,7 @@ import Header from "./Header";
 import Charts from "./Charts";
 import LiveCharts from "./LiveCharts";
 import AlertComponent from "./components/Alerts";
+import LoginComponent from "./components/Login";
 import {getThreshhold, setThreshhold}  from "./service/alertService.ts";
 
 function App() {
@@ -40,7 +41,7 @@ function App() {
     // Display and load data only from the last values the user saved.
     const savedSelectionIsLive = checkIfLive(savedValues.date);
 
-    setThreshhold(850, 24, 48);
+    setThreshhold(1000, 26, 60);
 
     if(savedSelectionIsLive){
       return (
@@ -60,6 +61,8 @@ function App() {
               />
             <AlertComponent>
             </AlertComponent>
+
+            <LoginComponent />
         </div>
     );
   } else {
@@ -81,6 +84,8 @@ function App() {
 
             <AlertComponent>
             </AlertComponent>
+
+            <LoginComponent />
       </div>
     );
   } 
