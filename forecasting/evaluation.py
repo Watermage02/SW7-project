@@ -12,10 +12,15 @@ from adf_test import exponential_smoothing
 
 
 TRAINING_FRACTION = 0.8  #first 80% are used for training and the 20% last for testing
+WINDOW_SIZES = {
+    "Co2_ppm": 50,
+    "Temperature_C": 100,
+    "Humidity_percent": 100,
+}
 
 def main():
     readings = pd.read_csv(Path(__file__).resolve().parent / CSV_FILE)
-
+    
     data = pd.DataFrame()
     for column in FORECAST_COLUMNS:
         data[column] = prepare_series(readings, column)
@@ -47,18 +52,25 @@ def main():
 
     elif MODEL == "arima":
         predicted = pd.DataFrame(index=test.index)
+        window = WINDOW_SIZES[column] 
         results = []  # Store results for evaluation matrix
         for column in FORECAST_COLUMNS:
             #settings = MODEL_ORDERS[column]
             best_mae = float("inf")
             for order in [
-            (1, 0, 0), (0, 0, 1), (1, 0, 1), (2, 0, 0), (2, 0, 2),
-            (3, 0, 1), (1, 0, 3),
-            (0, 1, 1), (1, 1, 0), (1, 1, 1),
-            (2, 1, 0), (0, 1, 2),(2, 1, 1), (1, 1, 2), (2, 1, 2),
-            (3, 1, 0), (0, 1, 3),(3, 1, 2), (2, 1, 3), (3, 1, 3)]:  
-                for alpha in [None,0.1, 0.3,0.6,0.9]:  # new
-                    values = training[column]
+            (0, 0, 0), (0, 0, 1), (0, 0, 2),
+            (1, 0, 0), (1, 0, 1), (1, 0, 2),
+            (2, 0, 0), (2, 0, 1), (2, 0, 2),
+            (0, 1, 0), (0, 1, 1), (0, 1, 2),
+            (1, 1, 0), (1, 1, 1), (1, 1, 2),
+            (2, 1, 0), (2, 1, 1), (2, 1, 2),
+            (0, 2, 0), (0, 2, 1), (0, 2, 2),
+            (1, 2, 0), (1, 2, 1), (1, 2, 2),
+            (2, 2, 0), (2, 2, 1), (2, 2, 2)
+            ]:  
+                for alpha in [None, 0.1, 0.3, 0.5, 0.7, 0.9]:  # None means no smoothing
+                    values = training[column].tail(window)
+                    #values = training[column]
 
                     if alpha is not None:  # None means no smoothing
                         smoothed = exponential_smoothing(values.to_numpy(), alpha)
