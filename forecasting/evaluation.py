@@ -13,10 +13,11 @@ from adf_test import exponential_smoothing
 
 TRAINING_FRACTION = 0.8  #first 80% are used for training and the 20% last for testing
 WINDOW_SIZES = {
-    "Co2_ppm": 50,
-    "Temperature_C": 100,
-    "Humidity_percent": 100,
+    "Co2_ppm": 500,
+    "Temperature_C": 250,
+    "Humidity_percent": 250,
 }
+TRIM_MINUTES = 5
 
 def main():
     readings = pd.read_csv(Path(__file__).resolve().parent / CSV_FILE)
@@ -25,6 +26,7 @@ def main():
     for column in FORECAST_COLUMNS:
         data[column] = prepare_series(readings, column)
 
+    data = trim_warmup(data, TRIM_MINUTES)
     training_count = int(len(data) * TRAINING_FRACTION)  #Number of training readings.
     training = data.head(training_count)  #Use the earliest 80%.
     test = data.tail(len(data) - training_count)  #keep the rest testing.
@@ -77,6 +79,7 @@ def main():
                         # keep the same index (timestamps) as the original column
                         values = pd.Series(smoothed, index=values.index, name=column)
 
+
                     forecast = forecast_arima(
                         values,
                         order,
@@ -101,6 +104,11 @@ def main():
     else:
         raise ValueError('MODEL must be arima or linear_regression')
 
+def trim_warmup(data, minutes):
+    if minutes <= 0:
+        return data
+    start = data.index[0] + pd.Timedelta(minutes=minutes)
+    return data[data.index >= start]
 
 if __name__ == "__main__":
     main()
