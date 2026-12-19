@@ -84,7 +84,7 @@ def main():
                         values,
                         order,
                         len(test),  #Predict one value per test reading.
-                        with_intercept=True and order[1] == 0,
+                        with_intercept=True,
                     )
 
                     mae = abs(test[column].to_numpy() - np.asarray(forecast)).mean()
