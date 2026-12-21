@@ -10,7 +10,7 @@ export async function fakeMeasurements(classroomName, minutes) {
     try {
         const measurements = await getForecasts(classroomName, minutes);
 
-        console.log("Service says = forecast:", forecast);
+        console.log("Service says = forecast:", measurements);
 
         return measurements;
 

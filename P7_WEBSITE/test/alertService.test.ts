@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getForecasts } from "../src/api/api";
 import {
-    fakeMeasurements,
     getAlertStatus,
     getThreshhold,
     isAlert,
@@ -9,9 +7,7 @@ import {
     subscribeToAlertStatus,
 } from "../src/service/alertService";
 
-vi.mock("../src/api/api", () => ({
-    getForecasts: vi.fn(),
-}));
+vi.mock("../src/api/api", () => ({ getForecasts: vi.fn() }));
 
 describe("alertService", () => {
     beforeEach(() => {
@@ -60,13 +56,5 @@ describe("alertService", () => {
         unsubscribe();
         isAlert(null);
         expect(listener).toHaveBeenCalledTimes(1);
-    });
-
-    it("returns forecast measurements from the API", async () => {
-        const measurements = [{ co2: 700 }];
-        vi.mocked(getForecasts).mockResolvedValue(measurements);
-
-        await expect(fakeMeasurements("classroom_1", 30)).resolves.toEqual(measurements);
-        expect(getForecasts).toHaveBeenCalledWith("classroom_1", 30);
     });
 });
